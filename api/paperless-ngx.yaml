@@ -4,7 +4,7 @@ info:
   version: 6.0.0 (10)
   description: OpenAPI Spec for Paperless-ngx
 paths:
-  /home/paperless/api/bulk_edit_objects/:
+  /api/bulk_edit_objects/:
     post:
       operationId: bulk_edit_objects
       description: Perform a bulk edit operation on a list of objects
@@ -30,7 +30,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/BulkEditResult'
           description: ''
-  /home/paperless/api/config/:
+  /api/config/:
     get:
       operationId: config_list
       description: Get the application configuration
@@ -52,7 +52,7 @@ paths:
                 items:
                   $ref: '#/components/schemas/ApplicationConfiguration'
           description: ''
-  /home/paperless/api/config/{id}/:
+  /api/config/{id}/:
     get:
       operationId: config_retrieve
       parameters:
@@ -164,10 +164,9 @@ paths:
       responses:
         '204':
           description: No response body
-  /home/paperless/api/correspondents/:
+  /api/correspondents/:
     get:
       operationId: correspondents_list
-      description: Mixin to add document count to queryset, permissions-aware if needed
       parameters:
       - in: query
         name: full_perms
@@ -235,7 +234,6 @@ paths:
           description: ''
     post:
       operationId: correspondents_create
-      description: Mixin to add document count to queryset, permissions-aware if needed
       tags:
       - correspondents
       requestBody:
@@ -261,10 +259,9 @@ paths:
               schema:
                 $ref: '#/components/schemas/Correspondent'
           description: ''
-  /home/paperless/api/correspondents/{id}/:
+  /api/correspondents/{id}/:
     get:
       operationId: correspondents_retrieve
-      description: Mixin to add document count to queryset, permissions-aware if needed
       parameters:
       - in: query
         name: full_perms
@@ -291,7 +288,6 @@ paths:
           description: ''
     put:
       operationId: correspondents_update
-      description: Mixin to add document count to queryset, permissions-aware if needed
       parameters:
       - in: path
         name: id
@@ -326,7 +322,6 @@ paths:
           description: ''
     patch:
       operationId: correspondents_partial_update
-      description: Mixin to add document count to queryset, permissions-aware if needed
       parameters:
       - in: path
         name: id
@@ -360,7 +355,6 @@ paths:
           description: ''
     delete:
       operationId: correspondents_destroy
-      description: Mixin to add document count to queryset, permissions-aware if needed
       parameters:
       - in: path
         name: id
@@ -377,10 +371,9 @@ paths:
       responses:
         '204':
           description: No response body
-  /home/paperless/api/custom_fields/:
+  /api/custom_fields/:
     get:
       operationId: custom_fields_list
-      description: Mixin to add document count to queryset, permissions-aware if needed
       parameters:
       - in: query
         name: id
@@ -444,7 +437,6 @@ paths:
           description: ''
     post:
       operationId: custom_fields_create
-      description: Mixin to add document count to queryset, permissions-aware if needed
       tags:
       - custom_fields
       requestBody:
@@ -470,10 +462,9 @@ paths:
               schema:
                 $ref: '#/components/schemas/CustomField'
           description: ''
-  /home/paperless/api/custom_fields/{id}/:
+  /api/custom_fields/{id}/:
     get:
       operationId: custom_fields_retrieve
-      description: Mixin to add document count to queryset, permissions-aware if needed
       parameters:
       - in: path
         name: id
@@ -496,7 +487,6 @@ paths:
           description: ''
     put:
       operationId: custom_fields_update
-      description: Mixin to add document count to queryset, permissions-aware if needed
       parameters:
       - in: path
         name: id
@@ -531,7 +521,6 @@ paths:
           description: ''
     patch:
       operationId: custom_fields_partial_update
-      description: Mixin to add document count to queryset, permissions-aware if needed
       parameters:
       - in: path
         name: id
@@ -565,7 +554,6 @@ paths:
           description: ''
     delete:
       operationId: custom_fields_destroy
-      description: Mixin to add document count to queryset, permissions-aware if needed
       parameters:
       - in: path
         name: id
@@ -582,10 +570,9 @@ paths:
       responses:
         '204':
           description: No response body
-  /home/paperless/api/document_types/:
+  /api/document_types/:
     get:
       operationId: document_types_list
-      description: Mixin to add document count to queryset, permissions-aware if needed
       parameters:
       - in: query
         name: full_perms
@@ -653,7 +640,6 @@ paths:
           description: ''
     post:
       operationId: document_types_create
-      description: Mixin to add document count to queryset, permissions-aware if needed
       tags:
       - document_types
       requestBody:
@@ -679,10 +665,9 @@ paths:
               schema:
                 $ref: '#/components/schemas/DocumentType'
           description: ''
-  /home/paperless/api/document_types/{id}/:
+  /api/document_types/{id}/:
     get:
       operationId: document_types_retrieve
-      description: Mixin to add document count to queryset, permissions-aware if needed
       parameters:
       - in: query
         name: full_perms
@@ -709,7 +694,6 @@ paths:
           description: ''
     put:
       operationId: document_types_update
-      description: Mixin to add document count to queryset, permissions-aware if needed
       parameters:
       - in: path
         name: id
@@ -744,7 +728,6 @@ paths:
           description: ''
     patch:
       operationId: document_types_partial_update
-      description: Mixin to add document count to queryset, permissions-aware if needed
       parameters:
       - in: path
         name: id
@@ -778,7 +761,6 @@ paths:
           description: ''
     delete:
       operationId: document_types_destroy
-      description: Mixin to add document count to queryset, permissions-aware if needed
       parameters:
       - in: path
         name: id
@@ -795,7 +777,7 @@ paths:
       responses:
         '204':
           description: No response body
-  /home/paperless/api/documents/:
+  /api/documents/:
     get:
       operationId: documents_list
       description: Document views including search
@@ -1380,7 +1362,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/PaginatedDocumentList'
           description: ''
-  /home/paperless/api/documents/{id}/:
+  /api/documents/{id}/:
     get:
       operationId: documents_retrieve
       description: Retrieve a single document
@@ -1418,8 +1400,6 @@ paths:
           description: No response body
     put:
       operationId: documents_update
-      description: Prefetch Django-Guardian permissions for a list before serialization,
-        to avoid N+1 queries.
       parameters:
       - in: path
         name: id
@@ -1454,8 +1434,6 @@ paths:
           description: ''
     patch:
       operationId: documents_partial_update
-      description: Prefetch Django-Guardian permissions for a list before serialization,
-        to avoid N+1 queries.
       parameters:
       - in: path
         name: id
@@ -1489,8 +1467,6 @@ paths:
           description: ''
     delete:
       operationId: documents_destroy
-      description: Prefetch Django-Guardian permissions for a list before serialization,
-        to avoid N+1 queries.
       parameters:
       - in: path
         name: id
@@ -1507,7 +1483,7 @@ paths:
       responses:
         '204':
           description: No response body
-  /home/paperless/api/documents/{id}/ai_suggestions/:
+  /api/documents/{id}/ai_suggestions/:
     get:
       operationId: documents_ai_suggestions_retrieve
       description: View AI suggestions for the document
@@ -1537,7 +1513,7 @@ paths:
           description: No response body
         '404':
           description: No response body
-  /home/paperless/api/documents/{id}/download/:
+  /api/documents/{id}/download/:
     get:
       operationId: documents_download_retrieve
       description: Download the document
@@ -1571,7 +1547,7 @@ paths:
                 type: string
                 format: binary
           description: ''
-  /home/paperless/api/documents/{id}/email/:
+  /api/documents/{id}/email/:
     post:
       operationId: documents_email_document
       description: Email the document to one or more recipients as an attachment.
@@ -1616,7 +1592,7 @@ paths:
           description: No response body
         '500':
           description: No response body
-  /home/paperless/api/documents/{id}/history/:
+  /api/documents/{id}/history/:
     get:
       operationId: documents_history_list
       description: View the document history
@@ -1658,7 +1634,7 @@ paths:
           description: No response body
         '404':
           description: No response body
-  /home/paperless/api/documents/{id}/metadata/:
+  /api/documents/{id}/metadata/:
     get:
       operationId: documents_metadata_retrieve
       description: View the document metadata
@@ -1688,7 +1664,7 @@ paths:
           description: No response body
         '404':
           description: No response body
-  /home/paperless/api/documents/{id}/notes/:
+  /api/documents/{id}/notes/:
     get:
       operationId: documents_notes_list
       description: View, add, or delete notes for the document
@@ -1746,13 +1722,13 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/NoteCreateRequestRequest'
+              $ref: '#/components/schemas/NoteCreateRequest'
           application/x-www-form-urlencoded:
             schema:
-              $ref: '#/components/schemas/NoteCreateRequestRequest'
+              $ref: '#/components/schemas/NoteCreateRequest'
           multipart/form-data:
             schema:
-              $ref: '#/components/schemas/NoteCreateRequestRequest'
+              $ref: '#/components/schemas/NoteCreateRequest'
         required: true
       security:
       - PaperelessBasicAuthentication: []
@@ -1809,7 +1785,7 @@ paths:
           description: No response body
         '404':
           description: No response body
-  /home/paperless/api/documents/{id}/preview/:
+  /api/documents/{id}/preview/:
     get:
       operationId: documents_preview_retrieve
       description: View the document preview
@@ -1834,11 +1810,9 @@ paths:
                 type: string
                 format: binary
           description: ''
-  /home/paperless/api/documents/{id}/root/:
+  /api/documents/{id}/root/:
     get:
       operationId: documents_root
-      description: Prefetch Django-Guardian permissions for a list before serialization,
-        to avoid N+1 queries.
       parameters:
       - in: path
         name: id
@@ -1859,7 +1833,58 @@ paths:
               schema:
                 $ref: '#/components/schemas/DocumentRootResponse'
           description: ''
-  /home/paperless/api/documents/{id}/share_links/:
+  /api/documents/{id}/run-zone-ocr/:
+    post:
+      operationId: documents_run_zone_ocr
+      description: |-
+        Queue zone-based OCR extraction on this document, with the given
+        template or with every template that matches it. The file version
+        given by the version parameter is run when it is not the root
+        document. Responds with the task id, or skipped when no template
+        applies.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this document.
+        required: true
+      - in: query
+        name: version
+        schema:
+          type: integer
+        description: File version ID. Defaults to the latest version.
+      tags:
+      - documents
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RunZoneOcrRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RunZoneOcrRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RunZoneOcrRequest'
+      security:
+      - PaperelessBasicAuthentication: []
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RunZoneOcrResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OcrError'
+          description: ''
+  /api/documents/{id}/share_links/:
     get:
       operationId: document_share_links
       description: View share links for the document
@@ -1867,7 +1892,7 @@ paths:
       - in: path
         name: id
         schema:
-          type: string
+          type: integer
         required: true
       tags:
       - documents
@@ -1901,7 +1926,7 @@ paths:
           description: No response body
         '404':
           description: No response body
-  /home/paperless/api/documents/{id}/suggestions/:
+  /api/documents/{id}/suggestions/:
     get:
       operationId: documents_suggestions_retrieve
       description: View suggestions for the document
@@ -1931,7 +1956,7 @@ paths:
           description: No response body
         '404':
           description: No response body
-  /home/paperless/api/documents/{id}/thumb/:
+  /api/documents/{id}/thumb/:
     get:
       operationId: documents_thumb_retrieve
       description: View the document thumbnail
@@ -1956,11 +1981,9 @@ paths:
                 type: string
                 format: binary
           description: ''
-  /home/paperless/api/documents/{id}/update_version/:
+  /api/documents/{id}/update_version/:
     post:
       operationId: documents_update_version
-      description: Prefetch Django-Guardian permissions for a list before serialization,
-        to avoid N+1 queries.
       parameters:
       - in: path
         name: id
@@ -1987,11 +2010,9 @@ paths:
               schema:
                 type: string
           description: ''
-  /home/paperless/api/documents/{id}/versions/{version_id}/:
+  /api/documents/{id}/versions/{version_id}/:
     patch:
       operationId: documents_update_version_label
-      description: Prefetch Django-Guardian permissions for a list before serialization,
-        to avoid N+1 queries.
       parameters:
       - in: path
         name: id
@@ -2030,8 +2051,6 @@ paths:
           description: ''
     delete:
       operationId: documents_delete_version
-      description: Prefetch Django-Guardian permissions for a list before serialization,
-        to avoid N+1 queries.
       parameters:
       - in: path
         name: id
@@ -2053,7 +2072,7 @@ paths:
       responses:
         '204':
           description: No response body
-  /home/paperless/api/documents/bulk_download/:
+  /api/documents/bulk_download/:
     post:
       operationId: bulk_download
       description: Download multiple documents as a ZIP archive.
@@ -2078,7 +2097,7 @@ paths:
           description: ''
         '403':
           description: No response body
-  /home/paperless/api/documents/bulk_edit/:
+  /api/documents/bulk_edit/:
     post:
       operationId: bulk_edit
       description: Perform a bulk edit operation on a list of documents
@@ -2104,7 +2123,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/BulkEditDocumentsResult'
           description: ''
-  /home/paperless/api/documents/chat/:
+  /api/documents/chat/:
     post:
       operationId: documents_chat_create
       tags:
@@ -2132,7 +2151,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ChatStreaming'
           description: ''
-  /home/paperless/api/documents/delete/:
+  /api/documents/delete/:
     post:
       operationId: documents_delete
       description: Move selected documents to trash
@@ -2154,7 +2173,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/DeleteDocumentsResult'
           description: ''
-  /home/paperless/api/documents/edit_pdf/:
+  /api/documents/edit_pdf/:
     post:
       operationId: documents_edit_pdf
       description: Perform PDF edit operations on a selected document
@@ -2177,7 +2196,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/EditPdfDocumentsResult'
           description: ''
-  /home/paperless/api/documents/email/:
+  /api/documents/email/:
     post:
       operationId: email_documents
       description: Email one or more documents as attachments to one or more recipients.
@@ -2214,7 +2233,7 @@ paths:
           description: No response body
         '500':
           description: No response body
-  /home/paperless/api/documents/merge/:
+  /api/documents/merge/:
     post:
       operationId: documents_merge
       description: Merge selected documents into a new document
@@ -2237,7 +2256,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/MergeDocumentsResult'
           description: ''
-  /home/paperless/api/documents/merge_as_versions/:
+  /api/documents/merge_as_versions/:
     post:
       operationId: documents_merge_as_versions
       description: Merge selected documents as versions of a chosen root document
@@ -2260,7 +2279,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/MergeDocumentsAsVersionsResult'
           description: ''
-  /home/paperless/api/documents/next_asn/:
+  /api/documents/next_asn/:
     get:
       operationId: documents_next_asn_retrieve
       description: Get the next available Archive Serial Number (ASN) for a new document
@@ -2277,7 +2296,7 @@ paths:
               schema:
                 type: integer
           description: ''
-  /home/paperless/api/documents/post_document/:
+  /api/documents/post_document/:
     post:
       operationId: documents_post_document_create
       description: Upload a document via the API
@@ -2303,7 +2322,7 @@ paths:
               schema:
                 type: string
           description: ''
-  /home/paperless/api/documents/remove_password/:
+  /api/documents/remove_password/:
     post:
       operationId: documents_remove_password
       description: Remove password protection from selected PDFs
@@ -2326,7 +2345,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/RemovePasswordDocumentsResult'
           description: ''
-  /home/paperless/api/documents/reprocess/:
+  /api/documents/reprocess/:
     post:
       operationId: documents_reprocess
       description: Reprocess selected documents
@@ -2348,7 +2367,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ReprocessDocumentsResult'
           description: ''
-  /home/paperless/api/documents/rotate/:
+  /api/documents/rotate/:
     post:
       operationId: documents_rotate
       description: Rotate one or more documents
@@ -2371,7 +2390,29 @@ paths:
               schema:
                 $ref: '#/components/schemas/RotateDocumentsResult'
           description: ''
-  /home/paperless/api/documents/selection_data/:
+  /api/documents/run_zone_ocr/:
+    post:
+      operationId: documents_run_zone_ocr_bulk
+      description: Run OCR template zone extraction on selected documents
+      tags:
+      - documents
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RunZoneOcrDocumentsRequest'
+      security:
+      - PaperelessBasicAuthentication: []
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RunZoneOcrDocumentsResult'
+          description: ''
+  /api/documents/selection_data/:
     post:
       operationId: documents_selection_data_create
       description: Get selection data for the selected documents
@@ -2396,7 +2437,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/SelectionData'
           description: ''
-  /home/paperless/api/groups/:
+  /api/groups/:
     get:
       operationId: groups_list
       parameters:
@@ -2474,7 +2515,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/Group'
           description: ''
-  /home/paperless/api/groups/{id}/:
+  /api/groups/{id}/:
     get:
       operationId: groups_retrieve
       parameters:
@@ -2582,7 +2623,7 @@ paths:
       responses:
         '204':
           description: No response body
-  /home/paperless/api/logs/:
+  /api/logs/:
     get:
       operationId: logs_list
       description: Logs view
@@ -2601,7 +2642,7 @@ paths:
                 items:
                   type: string
           description: ''
-  /home/paperless/api/logs/{id}/:
+  /api/logs/{id}/:
     get:
       operationId: retrieve_log
       description: Single log view
@@ -2610,6 +2651,10 @@ paths:
         name: id
         schema:
           type: string
+          enum:
+          - celery
+          - mail
+          - paperless
         required: true
       - in: query
         name: limit
@@ -2633,10 +2678,9 @@ paths:
           description: ''
         '404':
           description: No response body
-  /home/paperless/api/mail_accounts/:
+  /api/mail_accounts/:
     get:
       operationId: mail_accounts_list
-      description: Pass a user object to serializer
       parameters:
       - name: page
         required: false
@@ -2665,7 +2709,6 @@ paths:
           description: ''
     post:
       operationId: mail_accounts_create
-      description: Pass a user object to serializer
       tags:
       - mail_accounts
       requestBody:
@@ -2691,10 +2734,9 @@ paths:
               schema:
                 $ref: '#/components/schemas/MailAccount'
           description: ''
-  /home/paperless/api/mail_accounts/{id}/:
+  /api/mail_accounts/{id}/:
     get:
       operationId: mail_accounts_retrieve
-      description: Pass a user object to serializer
       parameters:
       - in: path
         name: id
@@ -2717,7 +2759,6 @@ paths:
           description: ''
     put:
       operationId: mail_accounts_update
-      description: Pass a user object to serializer
       parameters:
       - in: path
         name: id
@@ -2752,7 +2793,6 @@ paths:
           description: ''
     patch:
       operationId: mail_accounts_partial_update
-      description: Pass a user object to serializer
       parameters:
       - in: path
         name: id
@@ -2786,7 +2826,6 @@ paths:
           description: ''
     delete:
       operationId: mail_accounts_destroy
-      description: Pass a user object to serializer
       parameters:
       - in: path
         name: id
@@ -2803,7 +2842,7 @@ paths:
       responses:
         '204':
           description: No response body
-  /home/paperless/api/mail_accounts/{id}/process/:
+  /api/mail_accounts/{id}/process/:
     post:
       operationId: mail_account_process
       description: Manually process the selected mail account for new messages.
@@ -2841,7 +2880,7 @@ paths:
           description: ''
         '404':
           description: No response body
-  /home/paperless/api/mail_accounts/test/:
+  /api/mail_accounts/test/:
     post:
       operationId: mail_account_test
       description: Test a mail account
@@ -2876,10 +2915,9 @@ paths:
               schema:
                 type: string
           description: ''
-  /home/paperless/api/mail_rules/:
+  /api/mail_rules/:
     get:
       operationId: mail_rules_list
-      description: Pass a user object to serializer
       parameters:
       - name: page
         required: false
@@ -2908,7 +2946,6 @@ paths:
           description: ''
     post:
       operationId: mail_rules_create
-      description: Pass a user object to serializer
       tags:
       - mail_rules
       requestBody:
@@ -2934,10 +2971,9 @@ paths:
               schema:
                 $ref: '#/components/schemas/MailRule'
           description: ''
-  /home/paperless/api/mail_rules/{id}/:
+  /api/mail_rules/{id}/:
     get:
       operationId: mail_rules_retrieve
-      description: Pass a user object to serializer
       parameters:
       - in: path
         name: id
@@ -2960,7 +2996,6 @@ paths:
           description: ''
     put:
       operationId: mail_rules_update
-      description: Pass a user object to serializer
       parameters:
       - in: path
         name: id
@@ -2995,7 +3030,6 @@ paths:
           description: ''
     patch:
       operationId: mail_rules_partial_update
-      description: Pass a user object to serializer
       parameters:
       - in: path
         name: id
@@ -3029,7 +3063,6 @@ paths:
           description: ''
     delete:
       operationId: mail_rules_destroy
-      description: Pass a user object to serializer
       parameters:
       - in: path
         name: id
@@ -3046,10 +3079,31 @@ paths:
       responses:
         '204':
           description: No response body
-  /home/paperless/api/oauth/callback/:
+  /api/oauth/callback/:
     get:
       operationId: oauth_callback_retrieve
-      description: Callback view for OAuth2 authentication
+      description: Callback view for OAuth2 authentication. Redirects back to the
+        frontend, with the outcome in the query string
+      parameters:
+      - in: query
+        name: code
+        schema:
+          type: string
+          minLength: 1
+        description: Authorization code returned by the OAuth provider
+        required: true
+      - in: query
+        name: scope
+        schema:
+          type: string
+        description: Granted scopes, sent by Gmail but not by Outlook
+      - in: query
+        name: state
+        schema:
+          type: string
+          minLength: 1
+        description: State value, must match the one stored in the session
+        required: true
       tags:
       - oauth
       security:
@@ -3057,12 +3111,261 @@ paths:
       - tokenAuth: []
       - cookieAuth: []
       responses:
-        '200':
+        '302':
           description: No response body
-  /home/paperless/api/processed_mail/:
+        '400':
+          content:
+            text/html:
+              schema:
+                type: string
+          description: ''
+  /api/ocr_templates/:
+    get:
+      operationId: ocr_templates_list
+      description: CRUD for OCR templates with zone definitions.
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - ocr_templates
+      security:
+      - PaperelessBasicAuthentication: []
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedOcrTemplateList'
+          description: ''
+    post:
+      operationId: ocr_templates_create
+      description: CRUD for OCR templates with zone definitions.
+      tags:
+      - ocr_templates
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OcrTemplateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/OcrTemplateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/OcrTemplateRequest'
+        required: true
+      security:
+      - PaperelessBasicAuthentication: []
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OcrTemplate'
+          description: ''
+  /api/ocr_templates/{id}/:
+    get:
+      operationId: ocr_templates_retrieve
+      description: CRUD for OCR templates with zone definitions.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this OCR template.
+        required: true
+      tags:
+      - ocr_templates
+      security:
+      - PaperelessBasicAuthentication: []
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OcrTemplate'
+          description: ''
+    put:
+      operationId: ocr_templates_update
+      description: CRUD for OCR templates with zone definitions.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this OCR template.
+        required: true
+      tags:
+      - ocr_templates
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OcrTemplateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/OcrTemplateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/OcrTemplateRequest'
+        required: true
+      security:
+      - PaperelessBasicAuthentication: []
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OcrTemplate'
+          description: ''
+    patch:
+      operationId: ocr_templates_partial_update
+      description: CRUD for OCR templates with zone definitions.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this OCR template.
+        required: true
+      tags:
+      - ocr_templates
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedOcrTemplateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedOcrTemplateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedOcrTemplateRequest'
+      security:
+      - PaperelessBasicAuthentication: []
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OcrTemplate'
+          description: ''
+    delete:
+      operationId: ocr_templates_destroy
+      description: CRUD for OCR templates with zone definitions.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this OCR template.
+        required: true
+      tags:
+      - ocr_templates
+      security:
+      - PaperelessBasicAuthentication: []
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/ocr_templates/document-page-image/{doc_id}/{page}/:
+    get:
+      operationId: ocr_templates_document_page_image_retrieve
+      description: |-
+        Render a page for the template editor's zone overlay. The page in the URL is
+        1-based, like a zone's page.
+      parameters:
+      - in: path
+        name: doc_id
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: page
+        schema:
+          type: integer
+          minimum: 1
+        description: 1-based page number
+        required: true
+      tags:
+      - ocr_templates
+      security:
+      - PaperelessBasicAuthentication: []
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            image/png:
+              schema:
+                type: string
+                format: binary
+          description: ''
+  /api/ocr_templates/test-zone/:
+    post:
+      operationId: ocr_templates_test_zone_create
+      description: Extract an ad-hoc zone without changing the document.
+      tags:
+      - ocr_templates
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OcrTemplateTestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/OcrTemplateTestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/OcrTemplateTestRequest'
+        required: true
+      security:
+      - PaperelessBasicAuthentication: []
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OcrTemplateTestResult'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OcrError'
+          description: ''
+  /api/processed_mail/:
     get:
       operationId: processed_mail_list
-      description: Pass a user object to serializer
       parameters:
       - name: ordering
         required: false
@@ -3103,10 +3406,9 @@ paths:
               schema:
                 $ref: '#/components/schemas/PaginatedProcessedMailList'
           description: ''
-  /home/paperless/api/processed_mail/{id}/:
+  /api/processed_mail/{id}/:
     get:
       operationId: processed_mail_retrieve
-      description: Pass a user object to serializer
       parameters:
       - in: path
         name: id
@@ -3127,7 +3429,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ProcessedMail'
           description: ''
-  /home/paperless/api/processed_mail/bulk_delete/:
+  /api/processed_mail/bulk_delete/:
     post:
       operationId: processed_mail_bulk_delete
       description: Delete multiple processed mail records by ID.
@@ -3160,7 +3462,7 @@ paths:
           description: No response body
         '403':
           description: No response body
-  /home/paperless/api/profile/:
+  /api/profile/:
     get:
       operationId: profile_retrieve
       description: User profile view, only available when logged in
@@ -3204,7 +3506,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/Profile'
           description: ''
-  /home/paperless/api/profile/disconnect_social_account/:
+  /api/profile/disconnect_social_account/:
     post:
       operationId: profile_disconnect_social_account_create
       description: Disconnects a social account provider from the user account
@@ -3237,7 +3539,7 @@ paths:
               schema:
                 type: string
           description: ''
-  /home/paperless/api/profile/generate_auth_token/:
+  /api/profile/generate_auth_token/:
     post:
       operationId: profile_generate_auth_token_create
       description: |-
@@ -3256,9 +3558,9 @@ paths:
               schema:
                 type: string
           description: ''
-  /home/paperless/api/profile/social_account_providers/:
+  /api/profile/social_account_providers/:
     get:
-      operationId: profile_social_account_providers_retrieve
+      operationId: profile_social_account_providers_list
       description: List of social account providers
       tags:
       - profile
@@ -3271,13 +3573,14 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                additionalProperties: {}
+                type: array
+                items:
+                  $ref: '#/components/schemas/SocialAccountProvider'
           description: ''
-  /home/paperless/api/profile/totp/:
+  /api/profile/totp/:
     get:
       operationId: profile_totp_retrieve
-      description: Generates a new TOTP secret and returns the URL and SVG
+      description: Generate a new TOTP secret, its otpauth URL and a QR code
       tags:
       - profile
       security:
@@ -3289,8 +3592,7 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                additionalProperties: {}
+                $ref: '#/components/schemas/TotpSetup'
           description: ''
     post:
       operationId: profile_totp_create
@@ -3319,8 +3621,7 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                additionalProperties: {}
+                $ref: '#/components/schemas/TotpActivation'
           description: ''
     delete:
       operationId: profile_totp_destroy
@@ -3344,7 +3645,35 @@ paths:
               schema:
                 type: string
           description: ''
-  /home/paperless/api/remote_version/:
+  /api/release_notes/:
+    get:
+      operationId: release_notes_retrieve
+      description: 'Get release notes from GitHub for releases newer than `since`,
+        up to and including `until` (default: the running version). Without `since`,
+        only the `until` version''s notes are returned.'
+      parameters:
+      - in: query
+        name: since
+        schema:
+          type: string
+      - in: query
+        name: until
+        schema:
+          type: string
+      tags:
+      - release_notes
+      security:
+      - PaperelessBasicAuthentication: []
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReleaseNotes'
+          description: ''
+  /api/remote_version/:
     get:
       operationId: remote_version_retrieve
       description: Get the current version of the Paperless-NGX server
@@ -3360,14 +3689,11 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                additionalProperties: {}
+                $ref: '#/components/schemas/RemoteVersion'
           description: ''
-  /home/paperless/api/saved_views/:
+  /api/saved_views/:
     get:
       operationId: saved_views_list
-      description: Prefetch Django-Guardian permissions for a list before serialization,
-        to avoid N+1 queries.
       parameters:
       - in: query
         name: full_perms
@@ -3406,8 +3732,6 @@ paths:
           description: ''
     post:
       operationId: saved_views_create
-      description: Prefetch Django-Guardian permissions for a list before serialization,
-        to avoid N+1 queries.
       tags:
       - saved_views
       requestBody:
@@ -3433,11 +3757,9 @@ paths:
               schema:
                 $ref: '#/components/schemas/SavedView'
           description: ''
-  /home/paperless/api/saved_views/{id}/:
+  /api/saved_views/{id}/:
     get:
       operationId: saved_views_retrieve
-      description: Prefetch Django-Guardian permissions for a list before serialization,
-        to avoid N+1 queries.
       parameters:
       - in: query
         name: full_perms
@@ -3464,8 +3786,6 @@ paths:
           description: ''
     put:
       operationId: saved_views_update
-      description: Prefetch Django-Guardian permissions for a list before serialization,
-        to avoid N+1 queries.
       parameters:
       - in: path
         name: id
@@ -3500,8 +3820,6 @@ paths:
           description: ''
     patch:
       operationId: saved_views_partial_update
-      description: Prefetch Django-Guardian permissions for a list before serialization,
-        to avoid N+1 queries.
       parameters:
       - in: path
         name: id
@@ -3535,8 +3853,6 @@ paths:
           description: ''
     delete:
       operationId: saved_views_destroy
-      description: Prefetch Django-Guardian permissions for a list before serialization,
-        to avoid N+1 queries.
       parameters:
       - in: path
         name: id
@@ -3553,7 +3869,7 @@ paths:
       responses:
         '204':
           description: No response body
-  /home/paperless/api/search/:
+  /api/search/:
     get:
       operationId: search_retrieve
       description: Global search
@@ -3582,7 +3898,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/SearchResult'
           description: ''
-  /home/paperless/api/search/autocomplete/:
+  /api/search/autocomplete/:
     get:
       operationId: search_autocomplete_list
       description: Get a list of all available tags
@@ -3612,10 +3928,9 @@ paths:
                 items:
                   type: string
           description: ''
-  /home/paperless/api/share_link_bundles/:
+  /api/share_link_bundles/:
     get:
       operationId: share_link_bundles_list
-      description: Pass a user object to serializer
       parameters:
       - in: query
         name: created__date__gt
@@ -3772,7 +4087,6 @@ paths:
           description: ''
     post:
       operationId: share_link_bundles_create
-      description: Pass a user object to serializer
       tags:
       - share_link_bundles
       requestBody:
@@ -3798,10 +4112,9 @@ paths:
               schema:
                 $ref: '#/components/schemas/ShareLinkBundle'
           description: ''
-  /home/paperless/api/share_link_bundles/{id}/:
+  /api/share_link_bundles/{id}/:
     get:
       operationId: share_link_bundles_retrieve
-      description: Pass a user object to serializer
       parameters:
       - in: path
         name: id
@@ -3824,7 +4137,6 @@ paths:
           description: ''
     delete:
       operationId: share_link_bundles_destroy
-      description: Pass a user object to serializer
       parameters:
       - in: path
         name: id
@@ -3841,7 +4153,7 @@ paths:
       responses:
         '204':
           description: No response body
-  /home/paperless/api/share_link_bundles/{id}/rebuild/:
+  /api/share_link_bundles/{id}/rebuild/:
     post:
       operationId: share_link_bundles_rebuild
       description: Reset and re-queue a share link bundle for processing.
@@ -3883,10 +4195,9 @@ paths:
               schema:
                 $ref: '#/components/schemas/RebuildBundleError'
           description: ''
-  /home/paperless/api/share_links/:
+  /api/share_links/:
     get:
       operationId: share_links_list
-      description: Pass a user object to serializer
       parameters:
       - in: query
         name: created__date__gt
@@ -4025,7 +4336,6 @@ paths:
           description: ''
     post:
       operationId: share_links_create
-      description: Pass a user object to serializer
       tags:
       - share_links
       requestBody:
@@ -4050,10 +4360,9 @@ paths:
               schema:
                 $ref: '#/components/schemas/ShareLink'
           description: ''
-  /home/paperless/api/share_links/{id}/:
+  /api/share_links/{id}/:
     get:
       operationId: share_links_retrieve
-      description: Pass a user object to serializer
       parameters:
       - in: path
         name: id
@@ -4076,7 +4385,6 @@ paths:
           description: ''
     delete:
       operationId: share_links_destroy
-      description: Pass a user object to serializer
       parameters:
       - in: path
         name: id
@@ -4093,7 +4401,7 @@ paths:
       responses:
         '204':
           description: No response body
-  /home/paperless/api/statistics/:
+  /api/statistics/:
     get:
       operationId: statistics_retrieve
       description: Get statistics for the current user
@@ -4108,10 +4416,9 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                additionalProperties: {}
+                $ref: '#/components/schemas/Statistics'
           description: ''
-  /home/paperless/api/status/:
+  /api/status/:
     get:
       operationId: status_retrieve
       description: Get the current system status of the Paperless-NGX server
@@ -4128,10 +4435,9 @@ paths:
               schema:
                 $ref: '#/components/schemas/SystemStatus'
           description: ''
-  /home/paperless/api/storage_paths/:
+  /api/storage_paths/:
     get:
       operationId: storage_paths_list
-      description: Mixin to add document count to queryset, permissions-aware if needed
       parameters:
       - in: query
         name: full_perms
@@ -4215,7 +4521,6 @@ paths:
           description: ''
     post:
       operationId: storage_paths_create
-      description: Mixin to add document count to queryset, permissions-aware if needed
       tags:
       - storage_paths
       requestBody:
@@ -4241,10 +4546,9 @@ paths:
               schema:
                 $ref: '#/components/schemas/StoragePath'
           description: ''
-  /home/paperless/api/storage_paths/{id}/:
+  /api/storage_paths/{id}/:
     get:
       operationId: storage_paths_retrieve
-      description: Mixin to add document count to queryset, permissions-aware if needed
       parameters:
       - in: query
         name: full_perms
@@ -4271,7 +4575,6 @@ paths:
           description: ''
     put:
       operationId: storage_paths_update
-      description: Mixin to add document count to queryset, permissions-aware if needed
       parameters:
       - in: path
         name: id
@@ -4306,7 +4609,6 @@ paths:
           description: ''
     patch:
       operationId: storage_paths_partial_update
-      description: Mixin to add document count to queryset, permissions-aware if needed
       parameters:
       - in: path
         name: id
@@ -4359,7 +4661,7 @@ paths:
       responses:
         '204':
           description: No response body
-  /home/paperless/api/storage_paths/test/:
+  /api/storage_paths/test/:
     post:
       operationId: storage_paths_test
       description: Test a storage path template against a document.
@@ -4388,10 +4690,9 @@ paths:
               schema:
                 type: string
           description: ''
-  /home/paperless/api/tags/:
+  /api/tags/:
     get:
       operationId: tags_list
-      description: Build a children map once to avoid per-parent queries in the serializer.
       parameters:
       - in: query
         name: full_perms
@@ -4464,7 +4765,6 @@ paths:
           description: ''
     post:
       operationId: tags_create
-      description: Mixin to add document count to queryset, permissions-aware if needed
       tags:
       - tags
       requestBody:
@@ -4490,10 +4790,9 @@ paths:
               schema:
                 $ref: '#/components/schemas/Tag'
           description: ''
-  /home/paperless/api/tags/{id}/:
+  /api/tags/{id}/:
     get:
       operationId: tags_retrieve
-      description: Mixin to add document count to queryset, permissions-aware if needed
       parameters:
       - in: query
         name: full_perms
@@ -4520,7 +4819,6 @@ paths:
           description: ''
     put:
       operationId: tags_update
-      description: Mixin to add document count to queryset, permissions-aware if needed
       parameters:
       - in: path
         name: id
@@ -4555,7 +4853,6 @@ paths:
           description: ''
     patch:
       operationId: tags_partial_update
-      description: Mixin to add document count to queryset, permissions-aware if needed
       parameters:
       - in: path
         name: id
@@ -4589,7 +4886,6 @@ paths:
           description: ''
     delete:
       operationId: tags_destroy
-      description: Mixin to add document count to queryset, permissions-aware if needed
       parameters:
       - in: path
         name: id
@@ -4606,7 +4902,7 @@ paths:
       responses:
         '204':
           description: No response body
-  /home/paperless/api/tasks/:
+  /api/tasks/:
     get:
       operationId: tasks_list
       parameters:
@@ -4768,7 +5064,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/PaginatedTaskSerializerV10List'
           description: ''
-  /home/paperless/api/tasks/{id}/:
+  /api/tasks/{id}/:
     get:
       operationId: tasks_retrieve
       parameters:
@@ -4791,7 +5087,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/TaskSerializerV10'
           description: ''
-  /home/paperless/api/tasks/acknowledge/:
+  /api/tasks/acknowledge/:
     post:
       operationId: acknowledge_tasks
       description: Acknowledge a list of tasks, or all visible unacknowledged tasks
@@ -4819,7 +5115,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/AcknowledgeTasks'
           description: ''
-  /home/paperless/api/tasks/active/:
+  /api/tasks/active/:
     get:
       operationId: tasks_active_list
       description: Currently pending and running tasks (capped at 50).
@@ -4967,7 +5263,7 @@ paths:
                 items:
                   $ref: '#/components/schemas/TaskSerializerV10'
           description: ''
-  /home/paperless/api/tasks/run/:
+  /api/tasks/run/:
     post:
       operationId: run_task
       description: Manually dispatch a background task. Superuser only.
@@ -5002,7 +5298,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/RunTaskError'
           description: ''
-  /home/paperless/api/tasks/status_counts/:
+  /api/tasks/status_counts/:
     get:
       operationId: tasks_status_counts_retrieve
       description: Aggregated task counts for task UI sections.
@@ -5019,7 +5315,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/TaskStatusCounts'
           description: ''
-  /home/paperless/api/tasks/summary/:
+  /api/tasks/summary/:
     get:
       operationId: tasks_summary_list
       description: Aggregated task statistics per task_type over the last N days (default
@@ -5177,7 +5473,7 @@ paths:
                 items:
                   $ref: '#/components/schemas/TaskSummary'
           description: ''
-  /home/paperless/api/token/:
+  /api/token/:
     post:
       operationId: token_create
       tags:
@@ -5205,9 +5501,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/PaperlessAuthToken'
           description: ''
-  /home/paperless/api/trash/:
+  /api/trash/:
     get:
       operationId: trash_list
+      description: List the documents in the trash
       parameters:
       - name: page
         required: false
@@ -5229,9 +5526,14 @@ paths:
       - cookieAuth: []
       responses:
         '200':
-          description: No response body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedDocumentList'
+          description: ''
     post:
       operationId: trash_create
+      description: Restore documents from the trash, or delete them permanently
       tags:
       - trash
       requestBody:
@@ -5252,8 +5554,12 @@ paths:
       - cookieAuth: []
       responses:
         '200':
-          description: No response body
-  /home/paperless/api/ui_settings/:
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TrashActionResult'
+          description: ''
+  /api/ui_settings/:
     get:
       operationId: ui_settings_retrieve
       tags:
@@ -5295,7 +5601,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/UiSettingsView'
           description: ''
-  /home/paperless/api/users/:
+  /api/users/:
     get:
       operationId: users_list
       parameters:
@@ -5373,7 +5679,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/User'
           description: ''
-  /home/paperless/api/users/{id}/:
+  /api/users/{id}/:
     get:
       operationId: users_retrieve
       parameters:
@@ -5481,7 +5787,7 @@ paths:
       responses:
         '204':
           description: No response body
-  /home/paperless/api/users/{id}/deactivate_totp/:
+  /api/users/{id}/deactivate_totp/:
     post:
       operationId: users_deactivate_totp_create
       parameters:
@@ -5510,7 +5816,7 @@ paths:
               schema:
                 type: string
           description: ''
-  /home/paperless/api/workflow_actions/:
+  /api/workflow_actions/:
     get:
       operationId: workflow_actions_list
       parameters:
@@ -5565,7 +5871,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/WorkflowAction'
           description: ''
-  /home/paperless/api/workflow_actions/{id}/:
+  /api/workflow_actions/{id}/:
     get:
       operationId: workflow_actions_retrieve
       parameters:
@@ -5672,7 +5978,7 @@ paths:
       responses:
         '204':
           description: No response body
-  /home/paperless/api/workflow_triggers/:
+  /api/workflow_triggers/:
     get:
       operationId: workflow_triggers_list
       parameters:
@@ -5728,7 +6034,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/WorkflowTrigger'
           description: ''
-  /home/paperless/api/workflow_triggers/{id}/:
+  /api/workflow_triggers/{id}/:
     get:
       operationId: workflow_triggers_retrieve
       parameters:
@@ -5836,10 +6142,27 @@ paths:
       responses:
         '204':
           description: No response body
-  /home/paperless/api/workflows/:
+  /api/workflows/:
     get:
       operationId: workflows_list
       parameters:
+      - in: query
+        name: enabled
+        schema:
+          type: boolean
+      - in: query
+        name: id
+        schema:
+          type: integer
+      - in: query
+        name: id__in
+        schema:
+          type: array
+          items:
+            type: integer
+        description: Multiple values may be separated by commas.
+        explode: false
+        style: form
       - name: page
         required: false
         in: query
@@ -5850,6 +6173,10 @@ paths:
         required: false
         in: query
         description: Number of results to return per page.
+        schema:
+          type: integer
+      - in: query
+        name: trigger_type
         schema:
           type: integer
       tags:
@@ -5892,7 +6219,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/Workflow'
           description: ''
-  /home/paperless/api/workflows/{id}/:
+  /api/workflows/{id}/:
     get:
       operationId: workflows_retrieve
       parameters:
@@ -6835,8 +7162,11 @@ components:
       properties:
         result:
           type: string
+        task_id:
+          type: string
       required:
       - result
+      - task_id
     BulkEditObjectsRequest:
       type: object
       properties:
@@ -7257,13 +7587,19 @@ components:
           items:
             type: integer
           writeOnly: true
+        from_webui:
+          type: boolean
+          default: false
     DeleteDocumentsResult:
       type: object
       properties:
         result:
           type: string
+        task_id:
+          type: string
       required:
       - result
+      - task_id
     DisplayModeEnum:
       enum:
       - table
@@ -7707,8 +8043,11 @@ components:
       properties:
         result:
           type: string
+        task_id:
+          type: string
       required:
       - result
+      - task_id
     EmailDocumentRequestRequest:
       type: object
       properties:
@@ -8322,7 +8661,6 @@ components:
         action_parameter:
           type: string
           nullable: true
-          minLength: 1
           default: ''
         assign_title_from:
           allOf:
@@ -8413,6 +8751,9 @@ components:
           writeOnly: true
         root_document_id:
           type: integer
+        from_webui:
+          type: boolean
+          default: false
         version_label:
           type: string
           nullable: true
@@ -8425,8 +8766,11 @@ components:
       properties:
         result:
           type: string
+        task_id:
+          type: string
       required:
       - result
+      - task_id
     MergeDocumentsRequest:
       type: object
       properties:
@@ -8458,8 +8802,11 @@ components:
       properties:
         result:
           type: string
+        task_id:
+          type: string
       required:
       - result
+      - task_id
     Metadata:
       type: object
       properties:
@@ -8519,6 +8866,7 @@ components:
       - modify_tags
       - modify_custom_fields
       - set_permissions
+      - run_workflow
       - delete
       - reprocess
       - rotate
@@ -8537,6 +8885,7 @@ components:
         * `modify_tags` - modify_tags
         * `modify_custom_fields` - modify_custom_fields
         * `set_permissions` - set_permissions
+        * `run_workflow` - run_workflow
         * `delete` - delete
         * `reprocess` - reprocess
         * `rotate` - rotate
@@ -8558,6 +8907,16 @@ components:
       required:
       - latest_migration
       - unapplied_migrations
+    MimeTypeCount:
+      type: object
+      properties:
+        mime_type:
+          type: string
+        mime_type_count:
+          type: integer
+      required:
+      - mime_type
+      - mime_type_count
     ModeEnum:
       enum:
       - auto
@@ -8570,14 +8929,26 @@ components:
         * `force` - force
         * `redo` - redo
         * `off` - off
-    NoteCreateRequestRequest:
+    NoteCreateRequest:
       type: object
       properties:
         note:
           type: string
           minLength: 1
+        format:
+          allOf:
+          - $ref: '#/components/schemas/NoteFormatEnum'
+          default: plain
       required:
       - note
+    NoteFormatEnum:
+      enum:
+      - plain
+      - markdown
+      type: string
+      description: |-
+        * `plain` - Plain
+        * `markdown` - Markdown
     Notes:
       type: object
       properties:
@@ -8588,6 +8959,8 @@ components:
           type: string
           title: Content
           description: Note for the document
+        format:
+          $ref: '#/components/schemas/NoteFormatEnum'
         created:
           type: string
           format: date-time
@@ -8605,6 +8978,8 @@ components:
           type: string
           title: Content
           description: Note for the document
+        format:
+          $ref: '#/components/schemas/NoteFormatEnum'
         created:
           type: string
           format: date-time
@@ -8623,6 +8998,412 @@ components:
         * `correspondents` - correspondents
         * `document_types` - document_types
         * `storage_paths` - storage_paths
+    OcrError:
+      type: object
+      description: The body of an error response from the OCR template actions.
+      properties:
+        error:
+          type: string
+          readOnly: true
+      required:
+      - error
+    OcrTemplate:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 128
+        match:
+          type: string
+          maxLength: 256
+        matching_algorithm:
+          allOf:
+          - $ref: '#/components/schemas/WorkflowTriggerMatchingAlgorithmEnum'
+          minimum: 0
+          maximum: 32767
+        is_insensitive:
+          type: boolean
+        source_width:
+          type: integer
+          maximum: 2147483647
+          minimum: 1
+          description: Width of the image the zones were drawn on (px)
+        source_height:
+          type: integer
+          maximum: 2147483647
+          minimum: 1
+          description: Height of the image the zones were drawn on (px)
+        sample_document:
+          type: integer
+          nullable: true
+          description: Document used for previewing zones in the editor
+        enabled:
+          type: boolean
+        combine_formats:
+          type: object
+          additionalProperties:
+            type: string
+        created:
+          type: string
+          format: date-time
+          readOnly: true
+        updated:
+          type: string
+          format: date-time
+          readOnly: true
+        zones:
+          type: array
+          items:
+            $ref: '#/components/schemas/OcrTemplateZone'
+        owner:
+          type: integer
+          nullable: true
+        user_can_change:
+          type: boolean
+          readOnly: true
+      required:
+      - created
+      - id
+      - name
+      - source_height
+      - source_width
+      - updated
+      - user_can_change
+    OcrTemplateRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 128
+        match:
+          type: string
+          maxLength: 256
+        matching_algorithm:
+          allOf:
+          - $ref: '#/components/schemas/WorkflowTriggerMatchingAlgorithmEnum'
+          minimum: 0
+          maximum: 32767
+        is_insensitive:
+          type: boolean
+        source_width:
+          type: integer
+          maximum: 2147483647
+          minimum: 1
+          description: Width of the image the zones were drawn on (px)
+        source_height:
+          type: integer
+          maximum: 2147483647
+          minimum: 1
+          description: Height of the image the zones were drawn on (px)
+        sample_document:
+          type: integer
+          nullable: true
+          description: Document used for previewing zones in the editor
+        enabled:
+          type: boolean
+        combine_formats:
+          type: object
+          additionalProperties:
+            type: string
+        zones:
+          type: array
+          items:
+            $ref: '#/components/schemas/OcrTemplateZoneRequest'
+        owner:
+          type: integer
+          nullable: true
+        set_permissions:
+          allOf:
+          - $ref: '#/components/schemas/SetPermissionsRequest'
+          writeOnly: true
+      required:
+      - name
+      - source_height
+      - source_width
+    OcrTemplateTestRequest:
+      type: object
+      properties:
+        document:
+          type: integer
+        zone:
+          $ref: '#/components/schemas/OcrTemplateZoneTestRequest'
+      required:
+      - document
+      - zone
+    OcrTemplateTestResult:
+      type: object
+      description: The extraction preview returned for an ad-hoc zone.
+      properties:
+        raw_text:
+          type: string
+          readOnly: true
+          nullable: true
+        value:
+          type: string
+          readOnly: true
+          nullable: true
+        regex:
+          type: string
+          readOnly: true
+          nullable: true
+        regex_match:
+          type: boolean
+          readOnly: true
+          nullable: true
+          description: Whether the value fully matches the regex, or null when not
+            checked.
+      required:
+      - raw_text
+      - regex
+      - regex_match
+      - value
+    OcrTemplateZone:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          title: Zone name
+          description: Descriptive name for this zone (e.g. 'Invoice Number')
+          maxLength: 128
+        target:
+          allOf:
+          - $ref: '#/components/schemas/TargetEnum'
+          description: |-
+            Where the extracted value is written: a custom field, or a built-in document field (title, ASN, created date)
+
+            * `custom_field` - Custom field
+            * `title` - Title
+            * `asn` - Archive serial number
+            * `created` - Date created
+        custom_field:
+          type: integer
+          nullable: true
+          description: Target custom field (only used when target is 'custom_field')
+        page:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+          nullable: true
+          description: Page (1 = first, -1 = last; blank = first page)
+        x:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          description: Left edge (px)
+        y:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          description: Top edge (px)
+        width:
+          type: integer
+          maximum: 2147483647
+          minimum: 1
+          description: Zone width (px)
+        height:
+          type: integer
+          maximum: 2147483647
+          minimum: 1
+          description: Zone height (px)
+        ocr_language:
+          type: string
+          description: Tesseract language code(s), e.g. 'deu+eng'
+          maxLength: 32
+        transform:
+          $ref: '#/components/schemas/TransformEnum'
+        date_format:
+          type: string
+          description: Python strptime format for the 'Parse date' transform (e.g.
+            %d.%m.%Y). Blank = auto-detect.
+          maxLength: 64
+        order:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        zone_source_width:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          nullable: true
+          description: Width of the page image this zone was drawn on (px). Falls
+            back to template source_width if unset.
+        zone_source_height:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          nullable: true
+          description: Height of the page image this zone was drawn on (px). Falls
+            back to template source_height if unset.
+        validation_regex:
+          type: string
+          description: Optional regex pattern. Extracted text is only accepted if
+            it fully matches.
+          maxLength: 256
+      required:
+      - height
+      - id
+      - name
+      - width
+      - x
+      - y
+    OcrTemplateZoneRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          title: Zone name
+          description: Descriptive name for this zone (e.g. 'Invoice Number')
+          maxLength: 128
+        target:
+          allOf:
+          - $ref: '#/components/schemas/TargetEnum'
+          description: |-
+            Where the extracted value is written: a custom field, or a built-in document field (title, ASN, created date)
+
+            * `custom_field` - Custom field
+            * `title` - Title
+            * `asn` - Archive serial number
+            * `created` - Date created
+        custom_field:
+          type: integer
+          nullable: true
+          description: Target custom field (only used when target is 'custom_field')
+        page:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+          nullable: true
+          description: Page (1 = first, -1 = last; blank = first page)
+        x:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          description: Left edge (px)
+        y:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          description: Top edge (px)
+        width:
+          type: integer
+          maximum: 2147483647
+          minimum: 1
+          description: Zone width (px)
+        height:
+          type: integer
+          maximum: 2147483647
+          minimum: 1
+          description: Zone height (px)
+        ocr_language:
+          type: string
+          minLength: 1
+          description: Tesseract language code(s), e.g. 'deu+eng'
+          maxLength: 32
+        transform:
+          $ref: '#/components/schemas/TransformEnum'
+        date_format:
+          type: string
+          description: Python strptime format for the 'Parse date' transform (e.g.
+            %d.%m.%Y). Blank = auto-detect.
+          maxLength: 64
+        order:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        zone_source_width:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          nullable: true
+          description: Width of the page image this zone was drawn on (px). Falls
+            back to template source_width if unset.
+        zone_source_height:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          nullable: true
+          description: Height of the page image this zone was drawn on (px). Falls
+            back to template source_height if unset.
+        validation_regex:
+          type: string
+          description: Optional regex pattern. Extracted text is only accepted if
+            it fully matches.
+          maxLength: 256
+      required:
+      - height
+      - name
+      - width
+      - x
+      - y
+    OcrTemplateZoneTestRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          default: test
+        x:
+          type: integer
+          minimum: 0
+          default: 0
+        y:
+          type: integer
+          minimum: 0
+          default: 0
+        width:
+          type: integer
+          minimum: 2
+        height:
+          type: integer
+          minimum: 2
+        page:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+          nullable: true
+          description: Page (1 = first, -1 = last; blank = first page)
+        ocr_language:
+          type: string
+          minLength: 1
+          description: Tesseract language code(s), e.g. 'deu+eng'
+          maxLength: 32
+        transform:
+          $ref: '#/components/schemas/TransformEnum'
+        date_format:
+          type: string
+          description: Python strptime format for the 'Parse date' transform (e.g.
+            %d.%m.%Y). Blank = auto-detect.
+          maxLength: 64
+        validation_regex:
+          type: string
+          description: Optional regex pattern. Extracted text is only accepted if
+            it fully matches.
+          maxLength: 256
+        zone_source_width:
+          type: integer
+          maximum: 2147483647
+          minimum: 1
+          nullable: true
+          description: Width of the page image this zone was drawn on (px). Falls
+            back to template source_width if unset.
+        zone_source_height:
+          type: integer
+          maximum: 2147483647
+          minimum: 1
+          nullable: true
+          description: Height of the page image this zone was drawn on (px). Falls
+            back to template source_height if unset.
+      required:
+      - height
+      - width
     OperationEnum:
       enum:
       - set_permissions
@@ -8845,6 +9626,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/MailRule'
+    PaginatedOcrTemplateList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/OcrTemplate'
     PaginatedProcessedMailList:
       type: object
       required:
@@ -9610,7 +10414,6 @@ components:
         action_parameter:
           type: string
           nullable: true
-          minLength: 1
           default: ''
         assign_title_from:
           allOf:
@@ -9670,6 +10473,54 @@ components:
           title: Stop processing further rules
           description: If True, no further rules will be processed after this one
             if any document is queued.
+    PatchedOcrTemplateRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 128
+        match:
+          type: string
+          maxLength: 256
+        matching_algorithm:
+          allOf:
+          - $ref: '#/components/schemas/WorkflowTriggerMatchingAlgorithmEnum'
+          minimum: 0
+          maximum: 32767
+        is_insensitive:
+          type: boolean
+        source_width:
+          type: integer
+          maximum: 2147483647
+          minimum: 1
+          description: Width of the image the zones were drawn on (px)
+        source_height:
+          type: integer
+          maximum: 2147483647
+          minimum: 1
+          description: Height of the image the zones were drawn on (px)
+        sample_document:
+          type: integer
+          nullable: true
+          description: Document used for previewing zones in the editor
+        enabled:
+          type: boolean
+        combine_formats:
+          type: object
+          additionalProperties:
+            type: string
+        zones:
+          type: array
+          items:
+            $ref: '#/components/schemas/OcrTemplateZoneRequest'
+        owner:
+          type: integer
+          nullable: true
+        set_permissions:
+          allOf:
+          - $ref: '#/components/schemas/SetPermissionsRequest'
+          writeOnly: true
     PatchedProfileRequest:
       type: object
       properties:
@@ -10359,6 +11210,11 @@ components:
       - has_usable_password
       - is_mfa_enabled
       - social_accounts
+    ReasonEnum:
+      enum:
+      - no_template
+      type: string
+      description: '* `no_template` - no_template'
     RebuildBundleError:
       type: object
       properties:
@@ -10366,6 +11222,24 @@ components:
           type: string
       required:
       - detail
+    ReleaseNotes:
+      type: object
+      properties:
+        version:
+          type: string
+        releases:
+          type: array
+          items:
+            type: object
+            additionalProperties: {}
+          description: GitHub release objects
+        stars:
+          type: integer
+          nullable: true
+      required:
+      - releases
+      - stars
+      - version
     RemoteOcrEngineEnum:
       enum:
       - azureai
@@ -10379,6 +11253,16 @@ components:
       description: |-
         * `always` - All supported documents
         * `workflow_only` - Only when a workflow enables it
+    RemoteVersion:
+      type: object
+      properties:
+        version:
+          type: string
+        update_available:
+          type: boolean
+      required:
+      - update_available
+      - version
     RemovePasswordDocumentsRequest:
       type: object
       properties:
@@ -10414,8 +11298,11 @@ components:
       properties:
         result:
           type: string
+        task_id:
+          type: string
       required:
       - result
+      - task_id
     ReprocessDocumentsRequest:
       type: object
       properties:
@@ -10440,13 +11327,27 @@ components:
         remote_ocr:
           type: boolean
           default: false
+        from_webui:
+          type: boolean
+          default: false
     ReprocessDocumentsResult:
       type: object
       properties:
         result:
           type: string
+        task_id:
+          type: string
       required:
       - result
+      - task_id
+    ResultEnum:
+      enum:
+      - OK
+      - skipped
+      type: string
+      description: |-
+        * `OK` - OK
+        * `skipped` - skipped
     RotateDocumentsRequest:
       type: object
       properties:
@@ -10484,8 +11385,11 @@ components:
       properties:
         result:
           type: string
+        task_id:
+          type: string
       required:
       - result
+      - task_id
     RuleTypeEnum:
       enum:
       - 0
@@ -10615,6 +11519,81 @@ components:
           writeOnly: true
       required:
       - task_type
+    RunZoneOcrDocumentsRequest:
+      type: object
+      properties:
+        documents:
+          type: array
+          items:
+            type: integer
+          writeOnly: true
+        all:
+          type: boolean
+          writeOnly: true
+          default: false
+        filters:
+          type: object
+          additionalProperties: {}
+          writeOnly: true
+        excluded_documents:
+          type: array
+          items:
+            type: integer
+          writeOnly: true
+        template:
+          type: integer
+          nullable: true
+        from_webui:
+          type: boolean
+          default: false
+    RunZoneOcrDocumentsResult:
+      type: object
+      properties:
+        result:
+          type: string
+        task_id:
+          type: string
+      required:
+      - result
+      - task_id
+    RunZoneOcrRequest:
+      type: object
+      properties:
+        template:
+          type: integer
+          nullable: true
+        from_webui:
+          type: boolean
+          default: false
+    RunZoneOcrResponse:
+      type: object
+      description: The response of queueing zone OCR on one document.
+      properties:
+        result:
+          allOf:
+          - $ref: '#/components/schemas/ResultEnum'
+          readOnly: true
+          description: |-
+            OK when the run was queued, skipped when it was not.
+
+            * `OK` - OK
+            * `skipped` - skipped
+        task_id:
+          type: string
+          readOnly: true
+          description: The queued task. Absent when the run was skipped.
+        reason:
+          allOf:
+          - $ref: '#/components/schemas/ReasonEnum'
+          readOnly: true
+          description: |-
+            Present only when the run was skipped.
+
+            * `no_template` - no_template
+      required:
+      - reason
+      - result
+      - task_id
     SanityCheck:
       type: object
       properties:
@@ -11043,6 +12022,16 @@ components:
       - id
       - name
       - provider
+    SocialAccountProvider:
+      type: object
+      properties:
+        name:
+          type: string
+        login_url:
+          type: string
+      required:
+      - login_url
+      - name
     SocialAccountRequest:
       type: object
       properties:
@@ -11064,6 +12053,51 @@ components:
         * `2` - Api Upload
         * `3` - Mail Fetch
         * `4` - Web UI
+    Statistics:
+      type: object
+      properties:
+        documents_total:
+          type: integer
+        documents_inbox:
+          type: integer
+          nullable: true
+        inbox_tag:
+          type: integer
+          nullable: true
+          description: The first inbox tag, kept for backwards compatibility
+        inbox_tags:
+          type: array
+          items:
+            type: integer
+          nullable: true
+        document_file_type_counts:
+          type: array
+          items:
+            $ref: '#/components/schemas/MimeTypeCount'
+        character_count:
+          type: integer
+        tag_count:
+          type: integer
+        correspondent_count:
+          type: integer
+        document_type_count:
+          type: integer
+        storage_path_count:
+          type: integer
+        current_asn:
+          type: integer
+      required:
+      - character_count
+      - correspondent_count
+      - current_asn
+      - document_file_type_counts
+      - document_type_count
+      - documents_inbox
+      - documents_total
+      - inbox_tag
+      - inbox_tags
+      - storage_path_count
+      - tag_count
     Storage:
       type: object
       properties:
@@ -11331,6 +12365,18 @@ components:
           nullable: true
       required:
       - name
+    TargetEnum:
+      enum:
+      - custom_field
+      - title
+      - asn
+      - created
+      type: string
+      description: |-
+        * `custom_field` - Custom field
+        * `title` - Title
+        * `asn` - Archive serial number
+        * `created` - Date created
     TaskSerializerV10:
       type: object
       description: Task serializer for API v10+ using new field names.
@@ -11600,6 +12646,54 @@ components:
       - pending_count
       - success_count
       - total_count
+    TotpActivation:
+      type: object
+      properties:
+        success:
+          type: boolean
+        recovery_codes:
+          type: array
+          items:
+            type: string
+          nullable: true
+          description: Only returned when the code was valid
+      required:
+      - recovery_codes
+      - success
+    TotpSetup:
+      type: object
+      properties:
+        url:
+          type: string
+        qr_svg:
+          type: string
+          description: QR code as an SVG
+        secret:
+          type: string
+      required:
+      - qr_svg
+      - secret
+      - url
+    TransformEnum:
+      enum:
+      - none
+      - strip
+      - uppercase
+      - lowercase
+      - numeric
+      - strip_punctuation
+      - date
+      - qr_code
+      type: string
+      description: |-
+        * `none` - None
+        * `strip` - Strip whitespace
+        * `uppercase` - Uppercase
+        * `lowercase` - Lowercase
+        * `numeric` - Numeric only
+        * `strip_punctuation` - Remove leading/trailing punctuation
+        * `date` - Parse date
+        * `qr_code` - Read QR/barcode
     TrashActionEnum:
       enum:
       - restore
@@ -11608,6 +12702,18 @@ components:
       description: |-
         * `restore` - restore
         * `empty` - empty
+    TrashActionResult:
+      type: object
+      properties:
+        result:
+          type: string
+        doc_ids:
+          type: array
+          items:
+            type: integer
+      required:
+      - doc_ids
+      - result
     TrashRequest:
       type: object
       properties:
@@ -12656,12 +13762,14 @@ components:
       - 2
       - 3
       - 4
+      - 5
       type: integer
       description: |-
         * `1` - Consumption Started
         * `2` - Document Added
         * `3` - Document Updated
         * `4` - Scheduled
+        * `5` - Manual
   securitySchemes:
     PaperelessBasicAuthentication:
       type: http

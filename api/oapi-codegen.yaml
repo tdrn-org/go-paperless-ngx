@@ -2,8 +2,7 @@ package: api
 generate:
   models: true
   client: true
-  chi-server: true
+  std-http-server: true
   strict-server: true
-output: api.gen.go
 output-options:
   resolve-type-name-collisions: true
